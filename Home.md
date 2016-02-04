@@ -7,6 +7,5 @@ Feel free to edit and create pages on this wiki.
 ## Layout
 
 * [[Consistent staff levels]]
-
-
+* [[Creating a booklet]]
 
