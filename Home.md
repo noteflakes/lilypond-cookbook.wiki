@@ -9,3 +9,6 @@ Feel free to edit and create pages on this wiki.
 * [[Consistent staff levels]]
 * [[Creating a booklet]]
 
+## Tweaking
+
+* [[Variable slur thickness]]
