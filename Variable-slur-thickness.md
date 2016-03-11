@@ -22,7 +22,10 @@ The following code adjust the thickness of each slur in proportion to its length
          thickness)))
 
 \layout {
-  \override Slur.after-line-breaking = #(variable-slur-thickness 3 10 1.4 2.7)
+  \override Slur.thickness = #(variable-slur-thickness 3 10 1.4 2.7)
+
+  % works for ties, too!
+  \override Tie.thickness = #(variable-slur-thickness 3 10 1.4 2.7)
 }
 
 ```
