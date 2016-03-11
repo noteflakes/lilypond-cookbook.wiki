@@ -6,19 +6,20 @@ The following code adjust the thickness of each slur in proportion to its length
 
 ```lilypond
 #(define (variable-slur-thickness min-l max-l min-t max-t) (lambda (grob)
-  (let* ((cpt (ly:grob-property grob 'control-points))
-        (cp0 (car cpt)) (cp3 (cadddr cpt))
-        (x0 (car cp0)) (y0 (cdr cp0))
-        (x1 (car cp3)) (y1 (cdr cp3))
-        (len (sqrt (+ (expt (- x1 x0)  2) (expt (- y1 y0)  2))))
-        (thickness
-          (if (> len max-l)
-            max-t
-            (if (< len min-l)
-              min-t
-              (+ min-t (* (- len min-l) (/ (- max-t min-t) (- max-l min-l)))))
-        
-        (ly:grob-set-property! grob 'thickness thickness))))
+  (let* ((cpf (if (grob::has-interface grob 'tie-interface)
+                  ly:tie::calc-control-points
+                  ly:slur::calc-control-points))
+         (cpt (cpf grob))
+         (cp0 (car cpt)) (cp3 (cadddr cpt))
+         (dx (- (car cp3) (car cp0)))
+         (dy (- (cdr cp3) (cdr cp0)))
+         (len (magnitude (make-rectangular dx dy)))
+         (thickness
+           (cond ((< len min-l) min-t)
+                 ((> len max-l) max-t)
+                 (else (+ min-t (* (- len min-l)
+                         (/ (- max-t min-t) (- max-l min-l))))))))
+         thickness)))
 
 \layout {
   \override Slur.after-line-breaking = #(variable-slur-thickness 3 10 1.4 2.7)
