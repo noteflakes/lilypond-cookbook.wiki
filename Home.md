@@ -12,3 +12,4 @@ Feel free to edit and create pages on this wiki.
 ## Tweaking
 
 * [[Variable slur thickness]]
+* [[Better-looking Fermatas]]
