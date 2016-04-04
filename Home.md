@@ -16,5 +16,5 @@ Feel free to edit and create pages on this wiki.
 
 ## Miscellaneous
 
-* [[Run lilypond as a server]]
+* [Run lilypond as a server](https://gist.github.com/ciconia/a786b461f7b6c2526ac0eeb42d3da8a0)
 * [[Partial compilation]]
