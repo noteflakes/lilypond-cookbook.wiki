@@ -13,3 +13,8 @@ Feel free to edit and create pages on this wiki.
 
 * [[Variable slur thickness]]
 * [[Better-looking Fermatas]]
+
+## Miscellaneous
+
+* [[Run lilypond as a server]]
+* [[Partial compilation]]
