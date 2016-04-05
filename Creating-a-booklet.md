@@ -6,7 +6,8 @@ Converting a normal single-page PDF into a PDF of two-sided double spreads, to b
   ```bash
   #!/usr/bin/env bash
   
-  pdfjam --landscape --suffix booklet --signature '20' --preamble '\usepackage{everyshi} \makeatletter \EveryShipout{\ifodd\c@page\pdfpageattr{/Rotate 180}\fi} \makeatother' -- "$@"
+  pdfjam --quiet --a3paper --landscape --suffix booklet --signature '20' \
+    --preamble '\usepackage{everyshi} \makeatletter \EveryShipout{\ifodd\c@page\pdfpageattr{/Rotate 180}\fi} \makeatother' -- "$@"
   ```
 
   (the `signature` option determines the number of 
