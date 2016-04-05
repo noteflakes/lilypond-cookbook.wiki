@@ -10,7 +10,7 @@ Converting a normal single-page PDF into a PDF of two-sided double spreads, to b
     --preamble '\usepackage{everyshi} \makeatletter \EveryShipout{\ifodd\c@page\pdfpageattr{/Rotate 180}\fi} \makeatother' -- "$@"
   ```
 
-  (the `signature` option determines the number of 
+  (the `signature` option determines the number of pages per signature. This number should be a multiple of 4.)
 
   Then make it executable:
 
